@@ -1,14 +1,22 @@
 import React from 'react';
-import { Bus, TrainFront, Plane, Flag, Hotel, Ship, MoreHorizontal } from 'lucide-react';
+import {
+  Radio,
+  GitCommitHorizontal,
+  Users,
+  Gauge,
+  MessageSquareText,
+  FileSearch,
+  Ticket,
+} from 'lucide-react';
 
-const MODES = [
-  { id: 'bus', label: 'Bus', icon: Bus },
-  { id: 'train', label: 'Train', icon: TrainFront },
-  { id: 'flight', label: 'Flight', icon: Plane },
-  { id: 'tour', label: 'Tour', icon: Flag },
-  { id: 'hotel', label: 'Hotel', icon: Hotel },
-  { id: 'cruise', label: 'Cruise', icon: Ship },
-  { id: 'more', label: 'More', icon: MoreHorizontal },
+const TRAIN_MODES = [
+  { id: 'status', label: 'Live Tracking', icon: Radio },
+  { id: 'ahead', label: 'Train Ahead', icon: GitCommitHorizontal },
+  { id: 'peers', label: 'Peer Pings', icon: Users },
+  { id: 'ml', label: 'Smart Speed ML', icon: Gauge },
+  { id: 'sms', label: 'SMS Rescue', icon: MessageSquareText },
+  { id: 'pnr', label: 'PNR Status', icon: FileSearch },
+  { id: 'book', label: 'Book Ticket', icon: Ticket },
 ];
 
 export default function ModeSelector({ activeMode, onSelectMode }) {
@@ -35,11 +43,11 @@ export default function ModeSelector({ activeMode, onSelectMode }) {
           gap: '4px',
           flexWrap: 'wrap',
           justifyContent: 'center',
-          maxWidth: '920px',
+          maxWidth: '1040px',
           width: '100%',
         }}
       >
-        {MODES.map((mode, idx) => {
+        {TRAIN_MODES.map((mode, idx) => {
           const Icon = mode.icon;
           const isActive = activeMode === mode.id;
           return (
@@ -51,7 +59,7 @@ export default function ModeSelector({ activeMode, onSelectMode }) {
                   flexDirection: 'column',
                   alignItems: 'center',
                   gap: '4px',
-                  padding: '8px 18px',
+                  padding: '8px 15px',
                   borderRadius: '9999px',
                   border: isActive ? '2px solid #111111' : '2px solid transparent',
                   backgroundColor: isActive ? '#FFC436' : 'transparent',
@@ -59,14 +67,14 @@ export default function ModeSelector({ activeMode, onSelectMode }) {
                   cursor: 'pointer',
                   fontFamily: 'var(--font-display)',
                   fontWeight: isActive ? 700 : 600,
-                  fontSize: '0.82rem',
+                  fontSize: '0.8rem',
                   transition: 'all 0.15s ease',
                 }}
               >
-                <Icon size={20} strokeWidth={isActive ? 2.4 : 1.9} />
+                <Icon size={19} strokeWidth={isActive ? 2.4 : 1.9} />
                 <span>{mode.label}</span>
               </button>
-              {idx < MODES.length - 1 && (
+              {idx < TRAIN_MODES.length - 1 && (
                 <span
                   className="mode-divider"
                   style={{
@@ -83,7 +91,7 @@ export default function ModeSelector({ activeMode, onSelectMode }) {
       </div>
 
       <style>{`
-        @media (max-width: 720px) {
+        @media (max-width: 780px) {
           .mode-divider { display: none !important; }
         }
       `}</style>

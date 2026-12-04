@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import ModeSelector from './components/ModeSelector';
 import WorkspaceCard from './components/WorkspaceCard';
+import ResilientEnginePanels from './components/ResilientEnginePanels';
 import TelemetrySection from './components/TelemetrySection';
 import Footer from './components/Footer';
 import { AuthModal, AskDishaWidget } from './components/InteractiveModals';
@@ -10,9 +11,13 @@ import { NETWORK_ALERTS } from './data/railwayData';
 
 export default function App() {
   const [activeNav, setActiveNav] = useState('home');
-  const [activeMode, setActiveMode] = useState('train');
-  const [activeTab, setActiveTab] = useState('book');
-  const [selectedTrainNumber, setSelectedTrainNumber] = useState('12007');
+  const [activeMode, setActiveMode] = useState('status');
+  const [activeTab, setActiveTab] = useState('status');
+  const [selectedTrainNumber, setSelectedTrainNumber] = useState('12013');
+  const [networkMode, setNetworkMode] = useState('strong');
+  const [conditionId, setConditionId] = useState('clear');
+  const [smsTriggerCount, setSmsTriggerCount] = useState(0);
+  const [smsTargetStation, setSmsTargetStation] = useState('');
   const [authMode, setAuthMode] = useState(null);
   const [dishaOpen, setDishaOpen] = useState(false);
 
@@ -27,15 +32,39 @@ export default function App() {
     }
   };
 
+  const handleSelectMode = (modeId) => {
+    setActiveMode(modeId);
+    if (['status', 'book', 'pnr', 'vacancy'].includes(modeId)) {
+      setActiveTab(modeId);
+      document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (modeId === 'ahead') {
+      document.getElementById('panel-ahead')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (modeId === 'peers') {
+      document.getElementById('panel-peers')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (modeId === 'ml') {
+      document.getElementById('panel-ml')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (modeId === 'sms') {
+      document.getElementById('panel-sms')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   const handleTrackNow = () => {
+    setActiveMode('status');
     setActiveTab('status');
     document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleTrackTrainFromRadar = (trainNumber) => {
     setSelectedTrainNumber(trainNumber);
+    setActiveMode('status');
     setActiveTab('status');
     document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleTriggerSmsRescue = (train, exitCode) => {
+    setSmsTargetStation(exitCode || train.currentStationCode);
+    setSmsTriggerCount((c) => c + 1);
+    document.getElementById('panel-sms')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -51,51 +80,25 @@ export default function App() {
 
         <main>
           <HeroSection onTrackNow={handleTrackNow} />
-          <ModeSelector activeMode={activeMode} onSelectMode={setActiveMode} />
-
-          {activeMode !== 'train' && (
-            <div
-              style={{
-                maxWidth: '1160px',
-                margin: '20px auto 0',
-                padding: '0 24px',
-              }}
-            >
-              <div
-                style={{
-                  backgroundColor: '#FFF9E6',
-                  border: '2px solid #111111',
-                  borderRadius: '14px',
-                  padding: '10px 16px',
-                  fontSize: '0.86rem',
-                  fontWeight: 600,
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  flexWrap: 'wrap',
-                  gap: '8px',
-                }}
-              >
-                <span>
-                  Viewing <strong>{activeMode.toUpperCase()}</strong> transit connector — Railway
-                  booking &amp; live tracking remain active below.
-                </span>
-                <button
-                  className="btn-ink"
-                  style={{ padding: '5px 12px', fontSize: '0.78rem' }}
-                  onClick={() => setActiveMode('train')}
-                >
-                  Switch to Train
-                </button>
-              </div>
-            </div>
-          )}
+          <ModeSelector activeMode={activeMode} onSelectMode={handleSelectMode} />
 
           <WorkspaceCard
             activeTab={activeTab}
             onTabChange={setActiveTab}
             selectedTrainNumber={selectedTrainNumber}
             onSelectTrain={setSelectedTrainNumber}
+            networkMode={networkMode}
+            onChangeNetworkMode={setNetworkMode}
+            conditionId={conditionId}
+            onChangeConditionId={setConditionId}
+            onTriggerSmsRescue={handleTriggerSmsRescue}
+          />
+
+          <ResilientEnginePanels
+            selectedTrainNumber={selectedTrainNumber}
+            conditionId={conditionId}
+            smsTriggerCount={smsTriggerCount}
+            smsTargetStation={smsTargetStation}
           />
 
           <TelemetrySection onTrackTrain={handleTrackTrainFromRadar} />

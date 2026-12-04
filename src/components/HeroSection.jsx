@@ -29,7 +29,7 @@ export default function HeroSection({ onTrackNow }) {
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '18px' }}>
           <div className="badge badge-dark">
             <span className="live-dot" />
-            LIVE NETWORK TELEMETRY • 14,200+ TRAINS
+            4-METHOD RESILIENT RAIL ENGINE • NEVER FREEZES OFFLINE
           </div>
 
           <h1
