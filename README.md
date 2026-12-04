@@ -1,4 +1,4 @@
-﻿# 🚆 Train Junction — Dynamic Train Tracking System
+# 🚆 Train Junction — Dynamic Train Tracking System
 
 > **Safety | Security | Punctuality**  
 > A resilient, offline-first railway tracking and reservation web application that **never freezes when mobile internet drops**. Built with **React**, **Vite**, and a **Unified 4-Method Tracking Engine** designed for tunnels, rural stretches, and low-signal corridors.
