@@ -1,0 +1,269 @@
+:root {
+  /* Core Palette — Inspired by Train Junction Isometric Art */
+  --bg-amber: #ffc436;
+  --bg-amber-deep: #f2b01e;
+  --bg-amber-soft: #ffe08a;
+  --bg-cream: #fff9e6;
+  --bg-white: #ffffff;
+  --ink-black: #111111;
+  --ink-charcoal: #222222;
+  --ink-muted: #525252;
+  --border-ink: #111111;
+
+  /* Semantic Status Colors (harmonized with yellow/black/white theme) */
+  --status-ontime-bg: #e8f8ee;
+  --status-ontime-fg: #0d6e35;
+  --status-delay-bg: #fff0d6;
+  --status-delay-fg: #9a4d00;
+  --status-alert-bg: #ffe5e5;
+  --status-alert-fg: #b91c1c;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Shadows & Radii */
+  --shadow-ink: 4px 4px 0px #111111;
+  --shadow-ink-lg: 6px 6px 0px #111111;
+  --shadow-ink-sm: 2px 2px 0px #111111;
+  --radius-card: 20px;
+  --radius-pill: 9999px;
+  --radius-sm: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-amber);
+  color: var(--ink-black);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Subtle halftone dot pattern utility */
+.halftone-bg {
+  background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1.2px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+
+.halftone-dense {
+  background-image: radial-gradient(rgba(17, 17, 17, 0.22) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+/* Outer frame like the Dribbble/Junction showcase */
+.page-frame {
+  min-height: 100vh;
+  background-color: var(--bg-amber);
+  padding: 16px;
+}
+
+.app-shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  background-color: var(--bg-white);
+  border: 2.5px solid var(--ink-black);
+  border-radius: 24px;
+  box-shadow: var(--shadow-ink-lg);
+  overflow: hidden;
+}
+
+/* Buttons */
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--ink-black);
+  background-color: var(--ink-black);
+  color: var(--bg-white);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  text-decoration: none;
+}
+
+.btn-ink:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-ink-sm);
+  background-color: #262626;
+}
+
+.btn-ink:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--ink-black);
+  background-color: var(--bg-white);
+  color: var(--ink-black);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.btn-outline:hover {
+  background-color: var(--bg-amber);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-ink-sm);
+}
+
+.btn-amber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 12px 26px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--ink-black);
+  background-color: var(--bg-amber);
+  color: var(--ink-black);
+  cursor: pointer;
+  box-shadow: var(--shadow-ink-sm);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.btn-amber:hover {
+  background-color: var(--bg-amber-deep);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-ink);
+}
+
+/* Form controls */
+.field-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  background: var(--bg-white);
+  border: 2px solid var(--ink-black);
+  border-radius: 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field-box:focus-within {
+  box-shadow: var(--shadow-ink-sm);
+  background-color: var(--bg-cream);
+}
+
+.field-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.field-input,
+.field-select {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink-black);
+}
+
+/* Status pills */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink-black);
+}
+
+.badge-ontime {
+  background-color: var(--status-ontime-bg);
+  color: var(--status-ontime-fg);
+}
+
+.badge-delay {
+  background-color: var(--status-delay-bg);
+  color: var(--status-delay-fg);
+}
+
+.badge-amber {
+  background-color: var(--bg-amber);
+  color: var(--ink-black);
+}
+
+.badge-dark {
+  background-color: var(--ink-black);
+  color: var(--bg-amber);
+}
+
+/* Pulse animation for live tracking dot */
+@keyframes livePulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(13, 110, 53, 0.65);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(13, 110, 53, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(13, 110, 53, 0);
+  }
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #16a34a;
+  border: 1.5px solid var(--ink-black);
+  animation: livePulse 2s infinite;
+  display: inline-block;
+}
+
+/* Responsive utilities */
+@media (max-width: 900px) {
+  .page-frame {
+    padding: 8px;
+  }
+  .app-shell {
+    border-radius: 16px;
+  }
+}
